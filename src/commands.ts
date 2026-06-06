@@ -1,29 +1,30 @@
-import { commandExit } from './command_exit.js';
-import { commandHelp } from './command_help.js';
-import { commandMap, commandMapBack } from './command_map.js';
-import { type CLICommand } from './state.js';
+import { commandHelp } from "./command_help.js";
+import { commandExit } from "./command_exit.js";
+import { commandMapForward, commandMapBack } from "./command_map.js";
+
+import type { CLICommand } from "./state.js";
 
 export function getCommands(): Record<string, CLICommand> {
   return {
+    help: {
+      name: "help",
+      description: "Displays a help message",
+      callback: commandHelp,
+    },
     exit: {
       name: "exit",
-      description: "Exits the pokedex",
+      description: "Exit the Pokedex",
       callback: commandExit,
     },
-    help: {
-        name: "help",
-        description: "Displays a help message",
-        callback: commandHelp
-    },
     map: {
-        name: "map",
-        description: "Get the next page of locations",
-        callback: commandMap
+      name: "map",
+      description: "Get the next page of locations",
+      callback: commandMapForward,
     },
     mapb: {
-        name: "map",
-        description: "Get the previous page of locations",
-        callback: commandMapBack
+      name: "mapb",
+      description: "Get the previous page of locations",
+      callback: commandMapBack,
     },
   };
 }

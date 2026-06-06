@@ -1,34 +1,33 @@
 import { createInterface, type Interface } from "readline";
-import { stdin, stdout } from "process";
 import { getCommands } from "./commands.js";
 import { PokeAPI } from "./pokeapi.js";
 
-export type State = {
-    readline: Interface;
-    commands: Record<string, CLICommand>;
-    pokeApi: PokeAPI;
-    nextLocationsURL?: string;
-    prevLocationsURL?: string;
+export type CLICommand = {
+  name: string;
+  description: string;
+  callback: (state: State) => Promise<void>;
 };
 
-export type CLICommand = {
-    name: string;
-    description: string;
-    callback: (state: State) => Promise<void>;
-}
+export type State = {
+  readline: Interface;
+  commands: Record<string, CLICommand>;
+  pokeAPI: PokeAPI;
+  nextLocationsURL: string;
+  prevLocationsURL: string;
+};
 
-export function initState(): State {
-    const rl = createInterface( {
-        input: stdin,
-        output: stdout,
-        prompt: "Pokedex > "
-    });
+export function initState(cacheInterval: number) {
+  const rl = createInterface({
+    input: process.stdin,
+    output: process.stdout,
+    prompt: "Pokedex > ",
+  });
 
-    return {
-        readline: rl,
-        commands: getCommands(),
-        pokeApi: new PokeAPI(),
-        nextLocationsURL: undefined,
-        prevLocationsURL: undefined,
-    };
+  return {
+    readline: rl,
+    commands: getCommands(),
+    pokeAPI: new PokeAPI(cacheInterval),
+    nextLocationsURL: "",
+    prevLocationsURL: "",
+  };
 }

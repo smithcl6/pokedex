@@ -1,10 +1,12 @@
-import { State } from "./state.js";
+import type { State } from "./state.js";
 
-export async function commandHelp(state: State): Promise<void> {
-    console.log("\nWelcome to the Pokedex!\nUsage:\n");
-    const commands = state.commands;
-    for (const command of Object.values(commands)) {
-        console.log(`${command.name}: ${command.description}`);
-    }
-    console.log();
+export async function commandHelp(state: State) {
+  console.log();
+  console.log("Welcome to the Pokedex!");
+  console.log("Usage:");
+  console.log();
+  for (const cmd of Object.values(state.commands)) {
+    console.log(`${cmd.name}: ${cmd.description}`);
+  }
+  console.log();
 }
