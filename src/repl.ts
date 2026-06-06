@@ -7,7 +7,7 @@ export function cleanInput(input: string): string[] {
 export function startREPL(state: State): void {
     state.readline.prompt();
     
-    state.readline.on("line", (input: string) => {
+    state.readline.on("line", async (input: string) => {
         const cleanedInput = cleanInput(input);
         if (cleanedInput.length === 0) {
             state.readline.prompt();
@@ -22,9 +22,9 @@ export function startREPL(state: State): void {
             return;
         }
         try {
-            command.callback(state);
+            await command.callback(state);
         } catch (e) {
-            console.log(e);
+            console.log((e as Error).message);
         }
         
         state.readline.prompt();
