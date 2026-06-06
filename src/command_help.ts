@@ -1,0 +1,10 @@
+import { getCommands } from "./commands.js";
+
+export function commandHelp(): void {
+    console.log("\nWelcome to the Pokedex!\nUsage:\n");
+    const commands = getCommands();
+    for (const command of Object.values(commands)) {
+        console.log(`${command.name}: ${command.description}`);
+    }
+    console.log();
+}
